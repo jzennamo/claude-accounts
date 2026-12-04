@@ -250,9 +250,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ n: Notification) {
         // New status items appear at the far left, which on a notched MacBook is behind the notch.
-        // Start next to the clock instead; after a ⌘-drag macOS remembers wherever you put it.
-        let posKey = "NSStatusItem Preferred Position ClaudeUsage"
-        if UserDefaults.standard.object(forKey: posKey) == nil { UserDefaults.standard.set(280.0, forKey: posKey) }
+        // Lock it next to the clock instead (points from the right edge; system items ~150-250, HostMonitor 260,
+        // JobTracker 270), reset every launch so a crowded bar hides other icons behind the notch first.
+        UserDefaults.standard.set(280.0, forKey: "NSStatusItem Preferred Position ClaudeUsage")
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.autosaveName = "ClaudeUsage"
         item.isVisible = true
